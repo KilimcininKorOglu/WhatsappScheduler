@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Whatsapp Mesaj Zamanlayıcısı</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body data-bs-theme="dark">
+    <div class="container">
+      <!-- WhatsApp Connection Status Bar -->
+      <div id="whatsapp-status" class="alert alert-secondary text-center mb-4">
+        <i class="fas fa-exclamation-triangle"></i>
+        <strong>WhatsApp Durumu:</strong>
+        <span id="status-text">Bağlı değil</span>
+        <button
+          id="connect-whatsapp-btn"
+          class="btn btn-success btn-sm ms-3"
+        >
+          <i class="fas fa-qrcode"></i> WhatsApp'a Bağlan
+        </button>
+      </div>
+
+      <!-- QR Code Overlay (Hidden initially) -->
+      <div id="qr-code-container" class="d-none">
+        <div class="content">
+          <h3 class="mb-4">WhatsApp Bağlantısı</h3>
+          <p class="text-muted mb-4">
+            WhatsApp Web bağlantınızı kurmak için QR kodu tarayın
+          </p>
+          <div id="loading-code">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+          <div id="qr-code"></div>
+          <button
+            id="cancel-connection-btn"
+            class="btn btn-secondary mt-3"
+          >
+            <i class="fas fa-times"></i> İptal Et
+          </button>
+        </div>
+      </div>
+
+      <!-- Main App Interface -->
+      <div id="scheduling-container">
+        <div class="tabs-container">
+          <div class="d-flex justify-content-between">
+            <ul class="nav nav-tabs" id="myTab" role="tablist">
+              <li class="nav-item">
+                <a
+                  class="nav-link active"
+                  id="message-tab"
+                  data-bs-toggle="tab"
+                  href="#message"
+                  role="tab"
+                  aria-controls="message"
+                  aria-selected="true"
+                >
+                  <i class="fas fa-envelope"></i> Mesaj Zamanla
+                </a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  id="schedule-tab"
+                  data-bs-toggle="tab"
+                  href="#schedule"
+                  role="tab"
+                  aria-controls="schedule"
+                  aria-selected="false"
+                >
+                  <i class="fas fa-envelope"></i> Zamanlanmış Mesajlar
+                </a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  id="logs-tab"
+                  data-bs-toggle="tab"
+                  href="#logs"
+                  role="tab"
+                  aria-controls="logs"
+                  aria-selected="false"
+                >
+                  <i class="fas fa-file-alt"></i> Günlükler
+                </a>
+              </li>
+            </ul>
+            <button id="logoutBtn" class="btn btn-outline-danger btn-block">
+                Çıkış
+              </button>
+          </div>
+          <div class="tab-content mt-3" id="myTabContent">
+            <!-- Message Tab -->
+            <div
+              class="tab-pane fade show active"
+              id="message"
+              role="tabpanel"
+              aria-labelledby="message-tab"
+            >
+              <div class="form-container">
+                <h2 class="text-center mb-4">📅Mesaj Zamanla</h2>
+                <form id="scheduleForm">
+                  <div class="mb-3">
+                    <label class="form-label">Mesaj Türü</label>
+                    <div class="d-flex gap-3">
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="radio"
+                          name="messageType"
+                          id="contactType"
+                          value="contact"
+                          checked
+                        />
+                        <label class="form-check-label" for="contactType">
+                          <i class="fas fa-user"></i> Kişi
+                        </label>
+                      </div>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="radio"
+                          name="messageType"
+                          id="groupType"
+                          value="group"
+                        />
+                        <label class="form-check-label" for="groupType">
+                          <i class="fas fa-users"></i> Grup
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mb-3" id="phoneNumberField">
+                    <label for="phoneNumber" class="form-label"
+                      >Telefon Numarası
+                      <small class="text-warning"
+                        >(Lütfen geçerli bir telefon numarasını ülke kodu ile
+                        birlikte artı işareti olmadan giriniz)</small
+                      ></label
+                    >
+                    <input
+                      type="text"
+                      id="phoneNumber"
+                      name="phoneNumber"
+                      class="form-control"
+                      placeholder="Telefon numarasını giriniz"
+                    />
+                  </div>
+                  <div class="mb-3" id="groupIdField" style="display: none">
+                    <label class="form-label">Grup Seçin</label>
+                    <select id="groupId" name="groupId" class="form-select">
+                      <option value="">Grup yükleniyor...</option>
+                    </select>
+                    <small class="text-info" id="group-status"
+                      >Grupları yüklemek için WhatsApp'a bağlanın</small
+                    >
+                  </div>
+                  <div class="mb-3">
+                    <label for="message" class="form-label">Mesaj</label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      class="form-control"
+                      required
+                      style="height: 100px"
+                      placeholder="Mesajınızı buraya yazın"
+                    ></textarea>
+                  </div>
+                  <div class="mb-3">
+                    <label for="datetime" class="form-label"
+                      >Tarih ve Saat
+                      <small class="text-info"
+                        >(Türkiye Saati GMT+3)</small
+                      ></label
+                    >
+                    <input
+                      type="datetime-local"
+                      id="datetime"
+                      name="datetime"
+                      class="form-control"
+                      required
+                    />
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label">Mesaj Tekrarı</label>
+                    <select id="recurring" name="recurring" class="form-select">
+                      <option value="none">Bir kez gönder</option>
+                      <option value="daily">Her gün tekrarla</option>
+                      <option value="weekly">Her hafta tekrarla</option>
+                      <option value="monthly">Her ay tekrarla</option>
+                    </select>
+                  </div>
+
+                  <div
+                    class="mb-3"
+                    id="recurringEndField"
+                    style="display: none"
+                  >
+                    <label class="form-label"
+                      >Tekrar Bitiş Tarihi (İsteğe Bağlı)</label
+                    >
+                    <input
+                      type="date"
+                      id="recurringEnd"
+                      name="recurringEnd"
+                      class="form-control"
+                    />
+                    <small class="text-muted"
+                      >Boş bırakırsanız süresiz tekrarlar</small
+                    >
+                  </div>
+                  <button type="submit" class="btn btn-outline-success btn-block">
+                    Mesajı Zamanla
+                  </button>
+                </form>
+                <div id="response" class="mt-3"></div>
+              </div>
+            </div>
+
+            <!-- scheduled Messages Tab -->
+            <div
+              class="tab-pane fade"
+              id="schedule"
+              role="tabpanel"
+              aria-labelledby="schedule-tab"
+            >
+              <div class="form-container">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Tür</th>
+                      <th>Alıcı</th>
+                      <th>Mesaj</th>
+                      <th>Zamanlanmış Saat (GMT+3)</th>
+                      <th>Tekrar</th>
+                      <th>İşlemler</th>
+                    </tr>
+                  </thead>
+                  <tbody id="scheduled-messages-list"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Logs Tab -->
+            <div
+              class="tab-pane fade"
+              id="logs"
+              role="tabpanel"
+              aria-labelledby="logs-tab"
+            >
+              <div class="log-container">
+                <h2 class="text-center mb-4">Günlükler</h2>
+                <pre id="logContent">Günlükler yükleniyor...</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="scripts.js"></script>
+  </body>
+</html>

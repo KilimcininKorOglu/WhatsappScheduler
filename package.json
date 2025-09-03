@@ -1,0 +1,26 @@
+{
+  "name": "whatsapp",
+  "version": "1.0.1",
+  "description": "whatsapp message schedule, easy to reply, ",
+  "main": "app.js",
+  "scripts": {
+    "start": "nodemon app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.2.1",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "libphonenumber-js": "^1.12.15",
+    "moment-timezone": "^0.6.0",
+    "node-schedule": "^2.1.1",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0",
+    "rimraf": "^3.0.0",
+    "uuid": "^11.1.0",
+    "whatsapp-web.js": "^1.25.0"
+  }
+}

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Whatsapp Mesaj Zamanlayıcısı - Giriş</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d1b69 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: Arial, sans-serif;
+        color: #e9ecef;
+      }
+
+      /* Emergency fallback - eğer Bootstrap yüklenmezse */
+      .container {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .card {
+        background: #2d3748;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      }
+      .form-control {
+        width: 100%;
+        padding: 10px;
+        margin: 5px 0;
+        border: 1px solid #4a5568;
+        border-radius: 4px;
+        background: #2d3748;
+        color: #e9ecef;
+      }
+      .btn {
+        padding: 10px 20px;
+        background: #4c51bf;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      .btn:hover {
+        background: #434190;
+      }
+
+      .login-container {
+        background: #2d3748;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        width: 100%;
+        max-width: 400px;
+        border: 1px solid #4a5568;
+      }
+
+      .login-header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .login-header i {
+        font-size: 3rem;
+        color: #8b5cf6;
+        margin-bottom: 1rem;
+      }
+
+      .login-header h2 {
+        color: #e9ecef;
+        font-weight: 600;
+      }
+
+      .login-header p {
+        color: #a0aec0;
+      }
+
+      .form-control {
+        border: 2px solid #4a5568;
+        border-radius: 10px;
+        background-color: #1a202c;
+        color: #e9ecef;
+      }
+
+      .form-control:focus {
+        border-color: #8b5cf6;
+        box-shadow: 0 0 0 0.2rem rgba(139, 92, 246, 0.25);
+        background-color: #2d3748;
+      }
+
+      .form-control::placeholder {
+        color: #6b7280;
+      }
+
+      .form-label {
+        color: #e9ecef;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+      }
+
+      .btn-login {
+        background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+        border: none;
+        border-radius: 10px;
+        padding: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+      }
+
+      .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+        background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+      }
+
+      .alert {
+        border-radius: 10px;
+        border: none;
+      }
+
+      .alert-success {
+        background-color: #065f46;
+        color: #d1fae5;
+        border: 1px solid #10b981;
+      }
+
+      .alert-danger {
+        background-color: #7f1d1d;
+        color: #fecaca;
+        border: 1px solid #ef4444;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="login-container">
+      <div class="login-header">
+        <i class="fas fa-lock"></i>
+        <h2>Whatsapp Mesaj Zamanlayıcısı</h2>
+        <p class="text-light">Giriş yaparak devam edin</p>
+      </div>
+
+      <form id="loginForm">
+        <div class="mb-3">
+          <label for="username" class="form-label"
+            ><i class="fas fa-user me-2"></i>Kullanıcı Adı</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            class="form-control"
+            placeholder="Kullanıcı adınızı giriniz"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label"><i class="fas fa-lock me-2"></i>Şifre</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-control"
+            placeholder="Şifrenizi giriniz"
+            required
+          />
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn btn-outline-primary btn-login">
+            <i class="fas fa-sign-in-alt me-2"></i>Giriş Yap
+          </button>
+        </div>
+
+        <div id="loginMessage" class="mt-3"></div>
+      </form>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Sayfa yüklendiğinde eski token'ları temizle (debug için gerektiğinde açılabilir)
+        // localStorage.removeItem('authToken');
+
+        // Login durumunu kontrol et
+        checkLoginStatus();
+
+        const loginForm = document.getElementById("loginForm");
+        const messageDiv = document.getElementById("loginMessage");
+
+        loginForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const formData = new FormData(e.target);
+          const credentials = Object.fromEntries(formData.entries());
+
+          try {
+            const response = await fetch("/login", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(credentials),
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+              messageDiv.innerHTML = `<div class="alert alert-success">
+                            <i class="fas fa-check-circle me-2"></i>${result.message}
+                        </div>`;
+
+              // JWT token'ı localStorage'a kaydet
+              localStorage.setItem("authToken", result.token);
+
+              // Başarılı giriş sonrası ana uygulamaya yönlendir
+              setTimeout(() => {
+                window.location.href = "/app";
+              }, 1000);
+            } else {
+              messageDiv.innerHTML = `<div class="alert alert-danger">
+                            <i class="fas fa-exclamation-circle me-2"></i>${result.message}
+                        </div>`;
+            }
+          } catch (error) {
+            messageDiv.innerHTML = `<div class="alert alert-danger">
+                        <i class="fas fa-exclamation-circle me-2"></i>Bağlantı hatası: ${error.message}
+                    </div>`;
+          }
+        });
+
+        async function checkLoginStatus() {
+          try {
+            const token = localStorage.getItem("authToken");
+            if (!token) return;
+
+            const response = await fetch("/login-status", {
+              headers: {
+                Authorization: `Bearer ${token}`,
+              },
+            });
+
+            // Response başarılı değilse token'ı temizle
+            if (!response.ok) {
+              localStorage.removeItem("authToken");
+              return;
+            }
+
+            const status = await response.json();
+
+            if (status.loggedIn) {
+              window.location.href = "/app";
+            } else {
+              localStorage.removeItem("authToken");
+            }
+          } catch (error) {
+            localStorage.removeItem("authToken");
+            console.error("Login durumu kontrol hatası:", error);
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

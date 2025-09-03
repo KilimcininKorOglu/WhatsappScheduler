@@ -1,0 +1,295 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-color: #1a1a1a;
+  color: #e9ecef;
+  font-family: "Arial", sans-serif;
+  position: relative;
+}
+
+/* QR Code Container Overlay */
+#qr-code-container {
+  position: fixed;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: rgba(0, 0, 0, 0.8) !important;
+  z-index: 99999 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  overflow: hidden;
+}
+
+#qr-code-container.d-none {
+  display: none !important;
+}
+
+/* Bootstrap container override for full overlay */
+.container {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+}
+
+#qr-code-container .content {
+  background: #2d3748;
+  border: 1px solid #4a5568;
+  color: #e9ecef;
+  padding: 30px;
+  border-radius: 10px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+.container {
+  max-width: 900px;
+  margin-top: 50px;
+}
+
+.tabs-container {
+  margin-bottom: 20px;
+}
+
+.nav-tabs .nav-link {
+  border: 1px solid #4a5568;
+  border-radius: 0;
+  margin-right: -1px;
+  color: #a0aec0;
+  background-color: #2d3748;
+}
+
+.nav-tabs .nav-link:hover {
+  color: #8b5cf6;
+  border-color: #4a5568 #4a5568 #2d3748;
+}
+
+.nav-tabs .nav-link.active {
+  background-color: #1a202c;
+  border-color: #4a5568 #4a5568 #1a202c;
+  color: #8b5cf6;
+}
+
+.form-container,
+.log-container {
+  padding: 20px;
+  background-color: #1a202c;
+  border: 1px solid #4a5568;
+  color: #e9ecef;
+  border-radius: 8px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn-custom {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  color: #ffffff;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-custom:hover {
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+}
+
+.log-container {
+  max-height: 400px;
+  overflow-y: auto;
+  font-family: "Courier New", Courier, monospace;
+}
+
+.log-container pre {
+  white-space: pre-wrap;
+  color: #e9ecef;
+  /* Allows long text to wrap */
+}
+
+#qr-code-container {
+  text-align: center;
+  margin-top: 30px;
+}
+
+/* loading bar */
+.lds-ellipsis,
+.lds-ellipsis div {
+  box-sizing: border-box;
+}
+
+.lds-ellipsis {
+  display: inline-block;
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.lds-ellipsis div {
+  position: absolute;
+  top: 33.33333px;
+  width: 13.33333px;
+  height: 13.33333px;
+  border-radius: 50%;
+  background: currentColor;
+  animation-timing-function: cubic-bezier(0, 1, 1, 0);
+}
+
+.lds-ellipsis div:nth-child(1) {
+  left: 8px;
+  animation: lds-ellipsis1 0.6s infinite;
+}
+
+.lds-ellipsis div:nth-child(2) {
+  left: 8px;
+  animation: lds-ellipsis2 0.6s infinite;
+}
+
+.lds-ellipsis div:nth-child(3) {
+  left: 32px;
+  animation: lds-ellipsis2 0.6s infinite;
+}
+
+.lds-ellipsis div:nth-child(4) {
+  left: 56px;
+  animation: lds-ellipsis3 0.6s infinite;
+}
+
+@keyframes lds-ellipsis1 {
+  0% {
+    transform: scale(0);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes lds-ellipsis3 {
+  0% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(0);
+  }
+}
+
+@keyframes lds-ellipsis2 {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  100% {
+    transform: translate(24px, 0);
+  }
+}
+
+/* Dark Mode Form Controls */
+.form-control,
+.form-select {
+  background-color: #2d3748;
+  border-color: #4a5568;
+  color: #e9ecef;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: #2d3748;
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 0.2rem rgba(139, 92, 246, 0.25);
+  color: #e9ecef;
+}
+
+.form-control::placeholder {
+  color: #6b7280;
+}
+
+/* Form Labels */
+.form-label {
+  color: #e9ecef;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.form-label small {
+  font-weight: 400;
+  font-size: 0.875rem;
+}
+
+/* Dark Mode Table */
+.table {
+  --bs-table-bg: #1a202c;
+  --bs-table-color: #e9ecef;
+  --bs-table-border-color: #4a5568;
+  --bs-table-hover-bg: #2d3748;
+  --bs-table-striped-bg: #2a2a2a;
+}
+
+.table th {
+  background-color: #2d3748;
+  color: #ffffff;
+  border-color: #4a5568;
+  font-weight: 600;
+}
+
+/* Dark Mode Text Colors */
+.text-muted {
+  color: #a0aec0 !important;
+}
+
+.text-info {
+  color: #63b3ed !important;
+}
+
+.text-warning {
+  color: #f6e05e !important;
+}
+
+/* Dark Mode Alert Overrides */
+.alert-warning {
+  background-color: #744210;
+  border-color: #d69e2e;
+  color: #fef5e7;
+}
+
+.alert-secondary {
+  background-color: #4a5568;
+  border-color: #6b7280;
+  color: #e9ecef;
+}
+
+.alert-success {
+  background-color: #065f46;
+  border-color: #10b981;
+  color: #d1fae5;
+}
+
+.alert-danger {
+  background-color: #7f1d1d;
+  border-color: #ef4444;
+  color: #fecaca;
+}
+
+/* Dark Mode Loading Animation */
+.lds-ellipsis div {
+  background: #8b5cf6;
+}
